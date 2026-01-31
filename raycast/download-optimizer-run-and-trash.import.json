@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "1.0",
+  "commands": [
+    {
+      "title": "Download optimizer — Run & Trash",
+      "name": "download-optimizer-run-and-trash",
+      "description": "Runs the Downloads Organizer and trashes eligible DMGs when forced",
+      "language": "bash",
+      "mode": "compact",
+      "icon": "📁",
+      "packageName": "Downloads Organizer",
+      "script": "#!/usr/bin/env bash\nset -euo pipefail\nPROJECT_ROOT=\"/Users/realvenkat/Documents/Code/VSCode/downloads-organizer\"\nDOWNLOADS_DIR=\"$HOME/Downloads\"\nVENV_PYTHON=\"$PROJECT_ROOT/.venv/bin/python\"\nif [ -x \"$VENV_PYTHON\" ]; then\n  PY=\"$VENV_PYTHON\"\nelse\n  PY=\"$(command -v python3 || command -v python || true)\"\nfi\nif [ -z \"$PY\" ]; then\n  echo \"No Python interpreter found. Create a venv with --install-venv or install Python 3.\" >&2\n  exit 1\nfi\n# Show dry-run unless --force provided\nif [ "${1:-}" != "--force" ]; then\n  echo \"Dry-run: showing planned actions. To actually move files and trash DMGs re-run with --force\"\n  \"$PY\" \"$PROJECT_ROOT/organizer.py\" --downloads-dir \"$DOWNLOADS_DIR\"\n  exit 0\nfi\n# actual run\n\"$PY\" \"$PROJECT_ROOT/organizer.py\" --downloads-dir \"$DOWNLOADS_DIR\" --no-dry-run --confirm-trash\n"
+    }
+  ]
+}

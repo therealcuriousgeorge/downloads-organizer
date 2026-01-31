@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "1.0",
+  "commands": [
+    {
+      "title": "Download optimizer",
+      "name": "download-optimizer",
+      "description": "Run the Downloads Organizer (move files, optionally trash old DMGs)",
+      "language": "bash",
+      "mode": "compact",
+      "icon": "📁",
+      "packageName": "Downloads Organizer",
+      "script": "#!/usr/bin/env bash\n# This script wraps the project 'Download optimizer' script. You can run with arguments like:\n#   --no-dry-run --confirm-trash\n\n# Autodetect project root (the folder containing organizer.py)\nSCRIPT_DIR=\"$(cd \"$(dirname \"${BASH_SOURCE[0]}\")/..\" && pwd)\"\nif [ -f \"$SCRIPT_DIR/organizer.py\" ]; then\n  exec \"$SCRIPT_DIR/scripts/Download optimizer\" "$@"\nfi\n# Fallback to running embedded script if not in repo (safe fallback)\necho \"Could not find organizer.py in parent; run the project script directly or set DOWNLOADS_ORGANIZER_ROOT.\"\nexit 2\n"
+    }
+  ]
+}
