@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+  <dict>
+    <key>Label</key>
+    <string>com.realvenkat.downloads-organizer</string>
+
+    <!-- Adjust Weekday (1=Sunday) / Hour / Minute to change the weekly schedule -->
+    <key>StartCalendarInterval</key>
+    <dict>
+      <key>Weekday</key>
+      <integer>1</integer>
+      <key>Hour</key>
+      <integer>3</integer>
+      <key>Minute</key>
+      <integer>0</integer>
+    </dict>
+
+    <key>ProgramArguments</key>
+    <array>
+      <string>/usr/bin/env</string>
+      <string>python3</string>
+      <string>/Users/realvenkat/Documents/Code/VSCode/downloads-organizer/organizer.py</string>
+      <string>--no-dry-run</string>
+    </array>
+
+    <key>StandardOutPath</key>
+    <string>/tmp/downloads_organizer.out.log</string>
+    <key>StandardErrorPath</key>
+    <string>/tmp/downloads_organizer.err.log</string>
+
+    <key>RunAtLoad</key>
+    <false/>
+  </dict>
+</plist>
